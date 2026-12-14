@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [7.0.7] - 2026-12-13
+
 - Upgrade the development dependencies `cross-spawn` and `minimatch` to fix four security vulnerabilities (2 Moderate, 2 High).
 
 ## [7.0.6] - 2026-11-11
@@ -232,7 +234,8 @@ Happy Halloween!
 
 - Added a shebang to [index.js](./index.js).
 
-[unreleased]: https://github.com/tbroadley/spellchecker-cli/compare/v7.0.6...HEAD
+[unreleased]: https://github.com/tbroadley/spellchecker-cli/compare/v7.0.7...HEAD
+[7.0.7]: https://github.com/tbroadley/spellchecker-cli/compare/v7.0.6...v7.0.7
 [7.0.6]: https://github.com/tbroadley/spellchecker-cli/compare/v7.0.5...v7.0.6
 [7.0.5]: https://github.com/tbroadley/spellchecker-cli/compare/v7.0.4...v7.0.5
 [7.0.4]: https://github.com/tbroadley/spellchecker-cli/compare/v7.0.3...v7.0.4
