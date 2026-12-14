@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Upgrade the development dependencies `cross-spawn` and `minimatch` to fix four security vulnerabilities (2 Moderate, 2 High).
+
 ## [7.0.6] - 2026-11-11
 
 - Publish releases to npm from GitHub Actions using npm trusted publishing. No npm token is stored anywhere, and each release is approved by a maintainer with 2FA before it goes live.
