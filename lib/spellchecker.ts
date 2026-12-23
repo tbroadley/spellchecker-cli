@@ -7,6 +7,7 @@ import dictionaryVi from 'dictionary-vi';
 import fs from 'fs-extra';
 import assign from 'lodash/assign.js';
 import every from 'lodash/every.js';
+import type { Paragraph, PhrasingContent, Root } from 'mdast';
 import { rehype } from 'rehype';
 import rehypeRetext from 'rehype-retext';
 import { remark } from 'remark';
@@ -19,6 +20,7 @@ import repeatedWords from 'retext-repeated-words';
 import spell from 'retext-spell';
 import syntaxMentions from 'retext-syntax-mentions';
 import syntaxUrls from 'retext-syntax-urls';
+import { visit } from 'unist-util-visit';
 import { VFile as VFileClass } from 'vfile';
 import type { VFileMessage } from 'vfile-message';
 
@@ -65,6 +67,44 @@ function buildSpellchecker({
   return spellchecker;
 }
 
+function separateImageAltTexts() {
+  return (tree: Root) => {
+    visit(tree, 'paragraph', (node: Paragraph) => {
+      const children: PhrasingContent[] = [];
+
+      for (const child of node.children) {
+        children.push(child);
+
+        if (child.type === 'image' || child.type === 'imageReference') {
+          const end = child.position?.end;
+          const offset = end?.offset;
+
+          if (end && typeof offset === 'number' && offset > 0) {
+            // Adjacent images are converted to one sentence by remark-retext, so
+            // their alt texts look like consecutive words to retext-repeated-words.
+            // Marking the image's closing character as source adds a boundary
+            // without skipping spellchecking inside the alt text.
+            children.push({
+              type: 'inlineCode',
+              value: '',
+              position: {
+                start: {
+                  line: end.line,
+                  column: end.column - 1,
+                  offset: offset - 1,
+                },
+                end: { ...end },
+              },
+            });
+          }
+        }
+      }
+
+      node.children = children;
+    });
+  };
+}
+
 function buildMarkdownSpellchecker({
   plugins,
   spellchecker,
@@ -83,7 +123,9 @@ function buildMarkdownSpellchecker({
       .use(frontmatterFilter, frontmatterOptions[0].frontmatter);
   }
 
-  return markdownSpellchecker.use(remarkRetext, spellchecker);
+  return markdownSpellchecker
+    .use(separateImageAltTexts)
+    .use(remarkRetext, spellchecker);
 }
 
 function buildHtmlSpellchecker(spellchecker: unknown) {

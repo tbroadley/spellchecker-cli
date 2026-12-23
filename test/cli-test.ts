@@ -369,6 +369,21 @@ parallel(
       stdout.should.include('Unexpected repeated `the`, remove one occurrence');
     });
 
+    it('does not treat alt text from adjacent images as repeated words', async () => {
+      const result = await runWithArguments(
+        'test/fixtures/repeated-words-images.md -p repeated-words',
+      );
+      result.should.not.have.property('code');
+    });
+
+    it('still spellchecks image alt text', async () => {
+      const { code, stdout } = await runWithArguments(
+        'test/fixtures/incorrect-image-alt.md -p spell',
+      );
+      code!.should.equal(1);
+      stdout.should.include('Unexpected unknown word `wrod`');
+    });
+
     it('applies retext-syntax-mentions when it is specified', async () => {
       const result = await runWithArguments(
         'test/fixtures/syntax-mentions.md -p syntax-mentions',
