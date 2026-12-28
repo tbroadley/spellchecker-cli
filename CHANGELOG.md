@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Upgrade `parse5` to 8.1.1 to fix a high-severity security vulnerability in HTML parsing.
+
 ## [7.0.7] - 2026-12-13
 
 - Upgrade the development dependencies `cross-spawn` and `minimatch` to fix four security vulnerabilities (2 Moderate, 2 High).
