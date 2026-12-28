@@ -27,6 +27,10 @@ type VFile = InstanceType<typeof VFileClass>;
 import { FrontmatterConfig, frontmatterFilter } from './frontmatter-filter.js';
 import { isHtmlFile } from './is-html-file.js';
 import { isMarkdownFile } from './is-markdown-file.js';
+import {
+  recordMarkdownOffsets,
+  restoreMarkdownPositions,
+} from './markdown-positions.js';
 
 function buildSpellchecker({
   dictionary,
@@ -37,7 +41,7 @@ function buildSpellchecker({
   suggestions: boolean;
   plugins: (string | FrontmatterConfig)[];
 }) {
-  const spellchecker = retext().use(emoji);
+  const spellchecker = retext().use(restoreMarkdownPositions).use(emoji);
 
   if (plugins.includes('indefinite-article')) {
     spellchecker.use(indefiniteArticle);
@@ -83,7 +87,9 @@ function buildMarkdownSpellchecker({
       .use(frontmatterFilter, frontmatterOptions[0].frontmatter);
   }
 
-  return markdownSpellchecker.use(remarkRetext, spellchecker);
+  return markdownSpellchecker
+    .use(recordMarkdownOffsets)
+    .use(remarkRetext, spellchecker);
 }
 
 function buildHtmlSpellchecker(spellchecker: unknown) {

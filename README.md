@@ -184,6 +184,8 @@ By default `spellchecker-cli` does not spell-check files that are ignored by `.g
 
 ### Markdown
 
+In Markdown text, spelling reports use the source positions of words that contain or follow HTML character references such as `&nbsp;`.
+
 Spellchecker CLI ignores the contents of `inline code blocks` and tables in Markdown files (_i.e._ files with the extension `.md`, `.markdown` or `.mdx`, ignoring capitalization).
 
 #### Frontmatter
