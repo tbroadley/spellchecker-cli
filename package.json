@@ -42,6 +42,7 @@
     "jsonc": "^2.0.0",
     "junit-report-builder": "^5.1.1",
     "lodash": "^4.18.1",
+    "micromark-util-decode-string": "^2.0.0",
     "pkg-dir": "^9.0.0",
     "rehype": "^13.0.2",
     "rehype-retext": "^5.0.1",
@@ -58,6 +59,7 @@
     "toml": "^5.0.1",
     "unist-util-visit": "^5.1.0",
     "vfile": "^6.0.3",
+    "vfile-location": "^5.0.0",
     "vfile-reporter": "^8.1.1"
   },
   "devDependencies": {

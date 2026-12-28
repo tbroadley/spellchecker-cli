@@ -176,6 +176,15 @@ parallel(
       );
     });
 
+    it('reports source positions after and within Markdown character references', async () => {
+      const { code, stdout } = await runWithArguments(
+        '--files test/fixtures/markdown-entities.md',
+      );
+      code!.should.equal(1);
+      stdout.should.match(/2:1-2:8\s+warning .*Spellig/);
+      stdout.should.match(/2:13-2:28\s+warning .*foo‑zzzz/);
+    });
+
     it('handles MDX syntax', async () => {
       const { code, stdout } = await runWithArguments(
         '--files test/fixtures/markdown.mdx',
