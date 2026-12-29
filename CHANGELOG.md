@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Ignore standalone superscript numbers in spelling reports and generated dictionaries ([#107](https://github.com/tbroadley/spellchecker-cli/issues/107)).
 - Upgrade `parse5` to 8.1.1 to fix a high-severity security vulnerability in HTML parsing.
 
 ## [7.0.7] - 2026-12-13
