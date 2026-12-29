@@ -114,7 +114,7 @@ See [the `node-glob` documentation](https://github.com/isaacs/node-glob#glob-pri
 
 The following `retext` plugins are supported:
 
-- [`retext-spell`](https://github.com/retextjs/retext-spell): check spelling
+- [`retext-spell`](https://github.com/retextjs/retext-spell): check spelling, ignoring standalone superscript numbers such as `⁹` and `¹²³`
 - [`retext-indefinite-article`](https://github.com/retextjs/retext-indefinite-article): check that "a" and "an" are used correctly
 - [`retext-repeated-words`](https://github.com/retextjs/retext-repeated-words): check `for for` repeated words
 - [`retext-syntax-mentions`](https://github.com/retextjs/retext-syntax-mentions): ignore GitHub mentions (_e.g._ @tbroadley) when spellchecking

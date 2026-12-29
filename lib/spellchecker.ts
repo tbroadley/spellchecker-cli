@@ -165,8 +165,11 @@ export class Spellchecker {
     });
     const result = await spellcheckerForFileType.process(file);
     return assign({}, result, {
-      messages: result.messages.filter(({ actual }: VFileMessage) => {
+      messages: result.messages.filter(({ actual, source }: VFileMessage) => {
         if (actual === undefined) return false;
+        if (source === 'retext-spell' && /^[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(actual)) {
+          return false;
+        }
 
         const doesNotMatch = (regex: RegExp) => !regex.test(actual);
         return (

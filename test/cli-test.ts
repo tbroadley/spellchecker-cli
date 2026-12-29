@@ -675,6 +675,21 @@ describe('Spellchecker CLI (not parallel)', () => {
     }
   });
 
+  it('omits superscript numbers from spelling errors and generated dictionaries', async () => {
+    const path = 'test/superscript-dictionary.txt';
+    try {
+      const { code, stdout } = await runWithArguments(
+        `test/fixtures/superscript-numbers.txt --plugins spell --generate-dictionary ${path}`,
+      );
+      code!.should.equal(1);
+      stdout.should.include('Unexpected unknown word `Thisisnotaword`');
+      stdout.should.not.include('⁹');
+      readFileSync(path, 'utf8').should.equal('Thisisnotaword\n');
+    } finally {
+      rmSync(path, { force: true });
+    }
+  });
+
   it('writes personal dictionary to given path', async () => {
     try {
       const { stdout } = await runWithArguments(
